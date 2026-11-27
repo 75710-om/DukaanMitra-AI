@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      DUKAANMITRA_DB: ${DUKAANMITRA_DB:-/app/data/dukaanmitra.sqlite3}
+    volumes:
+      - shop-data:/app/data
+
+volumes:
+  shop-data:
